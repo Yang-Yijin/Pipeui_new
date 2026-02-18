@@ -15,14 +15,25 @@ namespace PipeUi.Services
             if (IsRunning) return;
 
             Port = port;
-            string script = Path.Combine(projectRoot, "python_voltage", "app.py");
+
+            // old:
+            // string script = Path.Combine(projectRoot, "python_voltage", "app.py");
+
+            // new: prefer standalone script, fallback to old app.py
+            string pyDir = Path.Combine(projectRoot, "python_voltage");
+            string standaloneScript = Path.Combine(pyDir, "voltage_monitor_standalone.py");
+            string oldScript = Path.Combine(pyDir, "app.py");
+            string script = File.Exists(standaloneScript) ? standaloneScript : oldScript;
             string python = FindPython();
 
             _process = Process.Start(new ProcessStartInfo
             {
                 FileName = python,
                 Arguments = $"\"{script}\" {port}",
-                WorkingDirectory = Path.Combine(projectRoot, "python_voltage"),
+
+                // old:
+                // WorkingDirectory = Path.Combine(projectRoot, "python_voltage"),
+                WorkingDirectory = pyDir,
                 UseShellExecute = false,
                 CreateNoWindow = true,
                 RedirectStandardOutput = true,

@@ -29,8 +29,9 @@
 } *@
 @page "/"
 @inject PipeUi.State.ModalState Modal
+@inject NavigationManager Nav
 
- 
+
 
 @using PipeUi.State
 @* @inject PipeUi.State.ModalState Modal *@
@@ -48,6 +49,36 @@
 
 @code {
     private int clicked = 0;
+    private bool _hasShownWelcome = false;
+
+    // === 页面加载时自动弹窗 ===
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !_hasShownWelcome)
+        {
+            _hasShownWelcome = true;
+
+            Modal.Show(
+                title: "Welcome!",
+                body: "Welcome to PipeUi!\nWould you like to go to the Voltage Plot page?",
+                confirmText: "Go to Voltage",
+                cancelText: "Stay Here",
+                showCancel: true,
+                onConfirm: async () =>
+                {
+                    Nav.NavigateTo("/voltageplot");
+                    await Task.CompletedTask;
+                },
+                onCancel: async () =>
+                {
+                    await Task.CompletedTask;
+                }
+            );
+
+            StateHasChanged();
+        }
+    }
+    // === END 页面加载时自动弹窗 ===
 
     private async Task OpenGlobalModal()
     {

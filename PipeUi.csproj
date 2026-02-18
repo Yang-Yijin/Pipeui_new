@@ -13,4 +13,12 @@
     <Folder Include="Views\Pipeline\" />
   </ItemGroup>
 
+  <!-- Exclude the copied project folder to avoid duplicate type definitions -->
+  <ItemGroup>
+    <Content Remove="PipeUi_Voltage_modal_v1\**" />
+    <Compile Remove="PipeUi_Voltage_modal_v1\**" />
+    <EmbeddedResource Remove="PipeUi_Voltage_modal_v1\**" />
+    <None Remove="PipeUi_Voltage_modal_v1\**" />
+  </ItemGroup>
+
 </Project>
